@@ -18,8 +18,8 @@ Arquivo novo também entra em `ASSETS`.
 O app instalado baixa a versão nova numa abertura com internet e passa a usá-la depois
 de fechado e aberto de novo.
 
-## Publicar no GitHub Pages
-Só a pasta `app/` precisa ir para o ar. No GitHub Pages, use uma GitHub Action
-que envie `app/` (a publicação direta por branch só aceita a raiz ou `docs/`).
-Instalar no celular exige HTTPS, que o Pages já fornece: abra o link e escolha
-"Adicionar à tela inicial".
+## Publicação
+Cada push no `main` roda os testes e publica a pasta `app/` no GitHub Pages
+(`.github/workflows/pages.yml`).
+
+No celular, abra o link do site e escolha "Adicionar à tela inicial".
