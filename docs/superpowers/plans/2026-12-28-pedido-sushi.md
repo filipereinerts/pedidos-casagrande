@@ -10,7 +10,7 @@
 
 **Spec:** `docs/2026-12-28-pedido-sushi-design.md`
 
-Raiz do projeto: `/home/filipe/Downloads/novo-app`. Todos os caminhos abaixo são relativos a ela.
+Raiz do projeto: `/home/filipe/Projetos/pedido-sushi` (fotos do cardápio em `/home/filipe/Downloads/novo-app`). Todos os caminhos abaixo são relativos a ela.
 
 ## Global Constraints
 
