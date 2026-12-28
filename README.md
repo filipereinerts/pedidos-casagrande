@@ -12,8 +12,11 @@ Abrir <http://localhost:8137>.
 
 ## Atualizar o cardápio
 Editar `app/js/menu.js` e ajustar as contagens em `tests/menu.test.js`.
-O app instalado mostra a versão nova na segunda abertura com internet.
-Arquivo novo em `app/` também precisa entrar em `ASSETS`, no `app/sw.js`.
+Depois de mudar qualquer arquivo em `app/`, rode `npm test` e copie para `CACHE`, em
+`app/sw.js`, o valor que o teste mostrar. Sem isso o app instalado não se atualiza.
+Arquivo novo também entra em `ASSETS`.
+O app instalado baixa a versão nova numa abertura com internet e passa a usá-la depois
+de fechado e aberto de novo.
 
 ## Publicar no GitHub Pages
 Só a pasta `app/` precisa ir para o ar. No GitHub Pages, use uma GitHub Action

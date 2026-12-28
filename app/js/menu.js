@@ -56,7 +56,7 @@ export const CATEGORIES = [
     ['Mauy', 'Salmão batido, cebolinha na base de arroz, cream cheese e envolto com salmão braseado c/ maracujá.'],
     ['Salmão red', 'Salmão batido na base de arroz, cream cheese, envolto de salmão e calda de frutas vermelhas.'],
     ['Grelhado', 'Salmão grelhado com crispy de alho poró, envolto de salmão selado.'],
-    ['Do Chef', 'Salmão selado com crispy de couve e sweet chilli, envolto com salmão.'],
+    ['Do Chef', 'Salmão selado com crispy de couve e sweet chilli, envolto com salmão.', { spoken: 'jow do chef' }],
     ['Crispy', 'Salmão, crispy de couve, envolto com salmão e molho tarê.'],
     ['Shimeji', 'Shimeji salteado na manteiga, molho tarê, cebolinha, envolto com salmão.'],
     ['Shitake', 'Shitake salteado na manteiga, molho tarê, cebolinha, envolto com salmão.'],

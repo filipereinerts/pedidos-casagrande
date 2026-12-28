@@ -22,7 +22,7 @@ test('nome vazio é recusado', () => {
 
 test('nome repetido atualiza', () => {
   const first = saveOrder(empty, 'Filipe + Gabi', order);
-  const second = saveOrder(first.state, ' filipe + gabi ', { ...order, people: 3 });
+  const second = saveOrder(first.state, ' filipe + gabi ', { ...order, people: 3 }, null, true);
   assert.equal(second.id, first.id);
   assert.equal(second.state.saved.length, 1);
   assert.equal(second.state.saved[0].people, 3);
@@ -63,4 +63,13 @@ test('armazenamento que lança', () => {
   assert.deepEqual(loadState(blocked), empty);
   assert.equal(persist(blocked, empty), false);
   assert.deepEqual(loadState(null), empty);
+});
+
+test('nome de outro pedido não substitui sem confirmação', () => {
+  const casal = saveOrder(empty, 'Casal', order);
+  const turma = saveOrder(casal.state, 'Turma', { ...order, people: 8 });
+  assert.deepEqual(saveOrder(turma.state, 'casal', { ...order, people: 8 }), { conflict: 'Casal' });
+  const replaced = saveOrder(turma.state, 'casal', { ...order, people: 8 }, null, true);
+  assert.equal(replaced.id, casal.id);
+  assert.equal(replaced.state.saved.length, 2);
 });

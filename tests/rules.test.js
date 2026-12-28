@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { newOrder, setPeople, setQty, limitFor, quotaStatus, visibleCategories, summary } from '../app/js/rules.js';
+import { ITEMS_BY_ID } from '../app/js/menu.js';
 
 const withItems = (items, people = 2, premium = false) => ({ people, premium, items });
 const lines = order => summary(order).flatMap(c => c.lines);
@@ -73,4 +74,11 @@ test('mudar pessoas mantém itens', () => {
   const o = setPeople(withItems({ 'jow-salmao': 2 }), 4);
   assert.deepEqual(o.items, { 'jow-salmao': 2 });
   assert.equal(quotaStatus(o).jow.limit, 4);
+});
+
+test('nenhuma fala do garçom repete preposição', () => {
+  const items = Object.fromEntries([...ITEMS_BY_ID.keys()].map(id => [id, 1]));
+  const all = lines(withItems(items, 2, true)).map(l => l.text);
+  assert.deepEqual(all.filter(t => /\bde d[oa]\b/.test(t)), []);
+  assert.ok(all.includes('1 jow do chef'));
 });

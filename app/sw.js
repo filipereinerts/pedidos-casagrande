@@ -1,14 +1,15 @@
-// Uso sem internet: responde com a cópia guardada e busca a versão nova em segundo plano.
-const CACHE = 'pedido-sushi-v1';
+// Uso sem internet. A cópia guardada só é trocada inteira: cada versão tem seu cache,
+// preenchido de uma vez na instalação, e passa a valer na próxima abertura do app.
+// Mudou algum arquivo do app? Atualize CACHE (o `npm test` diz o valor).
+const CACHE = 'pedido-sushi-2e426240';
 const ASSETS = [
   './', './index.html', './style.css', './manifest.webmanifest', './icon-192.png', './icon-512.png',
-  './js/app.js', './js/menu.js', './js/rules.js', './js/storage.js',
+  './js/app.js', './js/dom.js', './js/menu.js', './js/rules.js', './js/storage.js',
 ];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE)
-    .then(cache => cache.addAll(ASSETS.map(url => new Request(url, { cache: 'reload' }))))
-    .then(() => self.skipWaiting()));
+    .then(cache => cache.addAll(ASSETS.map(url => new Request(url, { cache: 'reload' })))));
 });
 
 self.addEventListener('activate', event => {
@@ -22,12 +23,6 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const { request } = event;
   if (request.method !== 'GET' || new URL(request.url).origin !== location.origin) return;
-  const cache = caches.open(CACHE);
-  const fresh = cache.then(async c => {
-    const response = await fetch(request.url, { cache: 'no-cache' });
-    if (response.ok) await c.put(request, response.clone());
-    return response;
-  });
-  event.waitUntil(fresh.catch(() => {}));
-  event.respondWith(cache.then(async c => (await c.match(request, { ignoreSearch: true })) ?? fresh));
+  event.respondWith(caches.open(CACHE)
+    .then(async cache => (await cache.match(request, { ignoreSearch: true })) ?? fetch(request)));
 });

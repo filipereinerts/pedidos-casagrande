@@ -1,5 +1,6 @@
 // Telas do app. As regras ficam em rules.js e a gravação em storage.js.
 import { newOrder, setPeople, setQty, effectiveQuota, quotaStatus, visibleCategories, summary } from './rules.js';
+import { el } from './dom.js';
 import { loadState, persist, saveOrder, deleteOrder } from './storage.js';
 
 let storage = null;
@@ -7,17 +8,6 @@ try { storage = window.localStorage; } catch { /* armazenamento bloqueado: segue
 let state = loadState(storage);
 
 const $ = id => document.getElementById(id);
-
-function el(tag, props = {}, ...children) {
-  const node = document.createElement(tag);
-  for (const [key, value] of Object.entries(props)) {
-    if (key.startsWith('on')) node.addEventListener(key.slice(2), value);
-    else if (key in node) node[key] = value;
-    else node.setAttribute(key, value);
-  }
-  node.append(...children.filter(c => c !== null && c !== false));
-  return node;
-}
 
 let toastTimer;
 function toast(message) {
@@ -188,8 +178,12 @@ function summaryScreen() {
   const current = state.saved.find(s => s.id === state.draft.savedId);
 
   const save = (name, id) => {
-    const result = saveOrder(state, name, order(), id);
+    let result = saveOrder(state, name, order(), id);
     if (!result) return toast('Digite um nome para salvar.');
+    if (result.conflict) {
+      if (!confirm(`Já existe um pedido “${result.conflict}”. Substituir?`)) return;
+      result = saveOrder(state, name, order(), id, true);
+    }
     const existed = state.saved.some(s => s.id === result.id);
     const ok = commit({ ...result.state, draft: { ...state.draft, savedId: result.id } });
     if (!ok) return;

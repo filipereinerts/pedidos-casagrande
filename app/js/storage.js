@@ -28,10 +28,12 @@ export function persist(storage, state) {
 
 const sameName = (a, b) => a.toLocaleLowerCase('pt-BR') === b.toLocaleLowerCase('pt-BR');
 
-export function saveOrder(state, name, order, id = null) {
+// Sem `replace`, um nome que já é de outro pedido volta como `{ conflict }`.
+export function saveOrder(state, name, order, id = null, replace = false) {
   const trimmed = name.trim();
   if (!trimmed) return null;
   const existing = state.saved.find(s => (id ? s.id === id : sameName(s.name, trimmed)));
+  if (existing && !id && !replace) return { conflict: existing.name };
   const entry = {
     id: existing?.id ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
     name: trimmed,
